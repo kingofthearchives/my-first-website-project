@@ -1,0 +1,366 @@
+/* Comic-Con Registration Page Styles */
+
+:root {
+    --primary-color: #ff006e;
+    --secondary-color: #00f5ff;
+    --accent-color: #ffbe0b;
+    --dark-bg: #0a0e27;
+    --card-bg: #1a1f3a;
+    --text-color: #ffffff;
+    --success-color: #00ff41;
+    --danger-color: #ff006e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a0d33 100%);
+    color: var(--text-color);
+    font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+    font-weight: bold;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated background stars */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.stars::before,
+.stars::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 
+        100px 100px white,
+        200px 200px white,
+        300px 50px white,
+        400px 300px white,
+        500px 150px white,
+        600px 250px white,
+        700px 100px white,
+        800px 300px white,
+        900px 200px white,
+        1000px 100px white,
+        150px 300px white,
+        250px 400px white,
+        350px 150px white,
+        450px 250px white,
+        550px 350px white,
+        650px 50px white,
+        750px 300px white,
+        850px 150px white,
+        950px 350px white,
+        100px 500px white,
+        300px 600px white,
+        500px 500px white,
+        700px 600px white,
+        900px 550px white;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 40px 0 30px;
+    background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(0, 245, 255, 0.1));
+    border: 3px solid var(--primary-color);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+}
+
+.title {
+    font-size: 3em;
+    color: var(--primary-color);
+    text-shadow: 
+        3px 3px 0 var(--secondary-color),
+        6px 6px 0 var(--accent-color),
+        2px 2px 10px rgba(255, 0, 110, 0.8);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.subtitle {
+    font-size: 1.3em;
+    color: var(--secondary-color);
+    text-shadow: 2px 2px 4px rgba(0, 245, 255, 0.8);
+}
+
+main {
+    flex: 1;
+    background: rgba(26, 31, 58, 0.8);
+    border: 2px dashed var(--secondary-color);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.registration-form {
+    display: grid;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    color: var(--accent-color);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    padding: 12px 15px;
+    border: 2px solid var(--primary-color);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1em;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    background: rgba(0, 245, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: none;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.error-message.show {
+    display: block;
+}
+
+.btn-submit {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #000;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 0, 110, 0.4);
+    letter-spacing: 1px;
+}
+
+.btn-submit:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(255, 0, 110, 0.6);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+.success-message {
+    text-align: center;
+    padding: 30px;
+    background: rgba(0, 255, 65, 0.1);
+    border: 3px solid var(--success-color);
+    border-radius: 15px;
+    animation: slideIn 0.5s ease;
+}
+
+.success-message.hidden {
+    display: none;
+}
+
+.success-message h2 {
+    color: var(--success-color);
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 255, 65, 0.5);
+}
+
+.success-message p {
+    color: var(--secondary-color);
+    font-size: 1.1em;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border-top: 2px solid var(--primary-color);
+    color: var(--secondary-color);
+    font-size: 0.9em;
+}
+
+/* Responsive Design */
+
+/* Tablet (768px) */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2em;
+    }
+
+    .subtitle {
+        font-size: 1.1em;
+    }
+
+    header {
+        padding: 30px 0 20px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .registration-form {
+        gap: 20px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+        padding: 10px 12px;
+        font-size: 0.95em;
+    }
+
+    label {
+        font-size: 1em;
+    }
+
+    .btn-submit {
+        padding: 12px 25px;
+        font-size: 1.1em;
+    }
+}
+
+/* Mobile (480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .title {
+        font-size: 1.5em;
+        letter-spacing: 1px;
+        text-shadow: 
+            2px 2px 0 var(--secondary-color),
+            4px 4px 0 var(--accent-color),
+            1px 1px 8px rgba(255, 0, 110, 0.8);
+    }
+
+    .subtitle {
+        font-size: 0.95em;
+    }
+
+    header {
+        padding: 20px 0 15px;
+        margin-bottom: 20px;
+    }
+
+    main {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .registration-form {
+        gap: 15px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+        padding: 10px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    label {
+        font-size: 0.95em;
+    }
+
+    .btn-submit {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+
+    footer {
+        font-size: 0.85em;
+    }
+}

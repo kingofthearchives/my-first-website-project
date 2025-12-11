@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comic-Con Session Registration</title>
+    <link rel="stylesheet" href="../css/comiccon.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <header>
+            <h1 class="title">🎬 COMIC-CON CENTRAL 🎬</h1>
+            <p class="subtitle">Register for Your Epic Sessions</p>
+        </header>
+
+        <main>
+            <form id="registrationForm" class="registration-form">
+                <!-- Attendee Name -->
+                <div class="form-group">
+                    <label for="attendeeName">Attendee Name *</label>
+                    <input 
+                        type="text" 
+                        id="attendeeName" 
+                        name="attendeeName" 
+                        placeholder="Enter your hero name"
+                        required
+                    >
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your-email@example.com"
+                        required
+                    >
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- Session Title -->
+                <div class="form-group">
+                    <label for="sessionTitle">Session Title *</label>
+                    <select id="sessionTitle" name="sessionTitle" required>
+                        <option value="">-- Select a Session --</option>
+                        <option value="Superhero Showdown">Superhero Showdown</option>
+                        <option value="Anime Deep Dive">Anime Deep Dive</option>
+                        <option value="Gaming Future">Gaming Future</option>
+                        <option value="Sci-Fi Exploration">Sci-Fi Exploration</option>
+                        <option value="Fantasy Realms">Fantasy Realms</option>
+                        <option value="Cosplay Mastery">Cosplay Mastery</option>
+                    </select>
+                    <span class="error-message" id="sessionError"></span>
+                </div>
+
+                <!-- Time Slot -->
+                <div class="form-group">
+                    <label for="timeSlot">Time Slot *</label>
+                    <select id="timeSlot" name="timeSlot" required>
+                        <option value="">-- Select Time Slot --</option>
+                        <option value="9 AM">9:00 AM</option>
+                        <option value="11 AM">11:00 AM</option>
+                        <option value="1 PM">1:00 PM</option>
+                        <option value="3 PM">3:00 PM</option>
+                        <option value="5 PM">5:00 PM</option>
+                    </select>
+                    <span class="error-message" id="timeError"></span>
+                </div>
+
+                <!-- Fandom Category -->
+                <div class="form-group">
+                    <label for="fandomCategory">Fandom Category *</label>
+                    <select id="fandomCategory" name="fandomCategory" required>
+                        <option value="">-- Select Fandom --</option>
+                        <option value="Anime">Anime 🎌</option>
+                        <option value="Superheroes">Superheroes 🦸</option>
+                        <option value="Gaming">Gaming 🎮</option>
+                        <option value="Sci-Fi">Sci-Fi 🚀</option>
+                        <option value="Fantasy">Fantasy ⚔️</option>
+                    </select>
+                    <span class="error-message" id="fandomError"></span>
+                </div>
+
+                <!-- Cosplay Notes -->
+                <div class="form-group">
+                    <label for="cosplayNotes">Cosplay Notes (Optional)</label>
+                    <textarea 
+                        id="cosplayNotes" 
+                        name="cosplayNotes" 
+                        placeholder="Describe your cosplay plans..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">Register Now! ⚡</button>
+                <span class="error-message" id="generalError"></span>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message hidden">
+                <h2>✨ Registration Successful! ✨</h2>
+                <p>Your session has been registered. Redirecting to your schedule...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Comic-Con Central | Celebrate Fandom</p>
+        </footer>
+    </div>
+
+    <script src="../js/form-validation.js"></script>
+</body>
+</html>
